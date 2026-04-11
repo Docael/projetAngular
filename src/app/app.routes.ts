@@ -1,32 +1,28 @@
 import { Routes } from '@angular/router';
-import { DashboardComponent } from './fixtures/dashboard/dashboard.component';
-import { DemandeRvComponent } from './fixtures/demande-rv/demande-rv.component';
-import { FormDemandeComponent } from './fixtures/demande-rv/form-demande/form-demande.component';
-import { ListDemandeComponent } from './fixtures/demande-rv/list-demande/list-demande.component';
+import { PrivateComponent } from './fixtures/private/private.component';
+import { PublicComponent } from './fixtures/public/public.component';
 
+import { PRIVATE_ROUTES } from './fixtures/private/private.routes';
+import { PUBLIC_ROUTES } from './fixtures/public/public.routes';
 
 export const routes: Routes = [
-  {
-	path: 'dash',
-	component: DashboardComponent
-  },
-  {
-	path: 'drv',
-	component: DemandeRvComponent
-  },
-  {
-    path: 'form-demande',
-    component: FormDemandeComponent
-  },
-  {
-    path: 'list-demande',
-    component: ListDemandeComponent
-  },
-  {
-        path: '',
-        redirectTo: 'dash',
-        pathMatch: 'full'
-  }
 
+  {
+    path: 'public',
+    component: PublicComponent,
+    children: PUBLIC_ROUTES
+  },
+
+  {
+    path: 'private',
+    component: PrivateComponent,
+    children: PRIVATE_ROUTES
+  },
+
+  {
+    path: '',
+    redirectTo: '/public',
+    pathMatch: 'full'
+  }
 
 ];

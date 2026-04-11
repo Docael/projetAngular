@@ -1,0 +1,112 @@
+
+<body class="bg-light">
+
+<div class="container py-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">
+      <i class="bi bi-list"></i> Mes Demandes de RV
+    </h2>
+   <a routerLink="/form-demande" > <button class="btn btn-primary">
+      <i class="bi bi-plus-circle" ></i> Nouvelle Demande
+    </button></a>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        
+        <div class="col-md-6">
+          <label class="form-label">Filtrer par statut</label>
+          <select class="form-select">
+            <option>Tous les statuts</option>
+            <option>En attente</option>
+            <option>Acceptée</option>
+            <option>Refusée</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Filtrer par spécialité</label>
+          <select class="form-select">
+            <option>Toutes les spécialités</option>
+            <option>Cardiologue</option>
+            <option>Médecin Généraliste</option>
+            <option>Dermatologue</option>
+            <option>Oculiste</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID Demande</th>
+            <th>Spécialité</th>
+            <th>Date Demandée</th>
+            <th>Heure</th>
+            <th>Statut</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+@for ($demande of demande; track $demande.demande_id) {
+  <tr>
+            <td>{{ $demande.demande_id }}</td>
+            <td>{{ $demande.specialite }}</td>
+            <td>{{ $demande.datedemande }}</td>
+            <td>{{ $demande.heure }}</td>
+            <td>
+              <span class="badge bg-warning text-dark">{{ $demande.statut }}</span>
+            </td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-eye"></i> Voir
+              </button>
+            </td>
+          </tr>
+
+          }@empty {
+              <tr>
+                <td colspan="5" class="text-center">Aucune demande trouvée  </td>
+              </tr>
+        }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="card-footer d-flex justify-content-center">
+      <nav>
+        <ul class="pagination mb-0">
+          <li class="page-item">
+            <a class="page-link" href="#">Précédent</a>
+          </li>
+          <li class="page-item active">
+            <a class="page-link" href="#">1</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#">2</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#">Suivant</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
